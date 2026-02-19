@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拟像空间 Unrealspace Audio - AI辅助创作的校园乐队</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", Arial, sans-serif;
+        }
+
+        /* 页面背景与基础样式 */
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航栏样式 */
+        header {
+            background-color: #2c3e50;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #3498db;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #3498db;
+        }
+
+        /* 英雄区样式 */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+                        url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* 内容板块通用样式 */
+        .section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #3498db;
+            margin: 1rem auto;
+        }
+
+        /* 关于我们板块 */
+        .about {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* 成员展示板块 */
+        .members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .member-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .member-card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .member-card p {
+            color: #777;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        /* 作品展示板块 */
+        .works {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .work-card {
+            border-left: 4px solid #3498db;
+            padding: 2rem;
+            background-color: #f9f9f9;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .work-card h3 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .work-card .album {
+            color: #3498db;
+            font-style: italic;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .work-card .ai-tag {
+            display: inline-block;
+            background-color: #e1f5fe;
+            color: #0288d1;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .work-card p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .audio-player-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .audio-player-container h4 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        audio {
+            width: 100%;
+            height: 50px;
+            margin-bottom: 1rem;
+        }
+
+        audio:last-child {
+            margin-bottom: 0;
+        }
+
+        .audio-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .audio-label span {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+            }
+
+            nav ul li {
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .about, .works {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">拟像空间 <span>Unrealspace Audio</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#about">关于我们</a></li>
+                    <li><a href="#members">乐队成员</a></li>
+                    <li><a href="#works">代表作品</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区 -->
+    <section class="hero">
+        <h1>拟像空间 Unrealspace Audio</h1>
+        <p>AI辅助创作的校园乐队 | 为全国城市打造专属音乐 | 在虚拟与真实的边界，用声音描绘每一座城的烟火气</p>
+        <a href="#works" class="btn">聆听城市之声</a>
+    </section>
+
+    <!-- 关于我们 -->
+    <section class="section" id="about">
+        <h2 class="section-title">关于我们</h2>
+        <div class="about">
+            <p>拟像空间（Unrealspace Audio）是一支充满活力的校园乐队，我们以AI技术为创作辅助，打破传统音乐创作的边界。</p>
+            <p>我们的核心创作理念是「为城市发声」—— 深入挖掘每一座城市的文化底蕴与烟火气息，将虚拟的数字创作与真实的城市情感相结合，为全国每一座独特的城市打造专属的音乐作品，让听众在旋律中感受不同城市的独特魅力。</p>
+        </div>
+    </section>
+
+    <!-- 乐队成员 -->
+    <section class="section" id="members">
+        <h2 class="section-title">乐队成员</h2>
+        <div class="members">
+            <div class="member-card">
+                <h3>望除弍夕</h3>
+                <p>作词 | 编曲 | 制作人</p>
+            </div>
+            <div class="member-card">
+                <h3>江木洲</h3>
+                <p>作词</p>
+            </div>
+            <div class="member-card">
+                <h3>Matrixll</h3>
+                <p>制作人</p>
+            </div>
+            <div class="member-card">
+                <h3>马铭泽</h3>
+                <p>封面制作 | 技术支持</p>
+            </div>
+            <div class="member-card">
+                <h3>李斯晨</h3>
+                <p>封面制作 | 技术支持</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 代表作品 -->
+    <section class="section" id="works">
+        <h2 class="section-title">代表作品</h2>
+        <div class="works">
+            <div class="work-card">
+                <h3>《瓷光里的景德镇》</h3>
+                <span class="album">专辑：China City</span>
+                <span class="ai-tag">AI辅助制作</span>
+                <p>这是我们「城市系列」的代表作品之一，以景德镇的陶瓷文化为核心创作灵感，融合了传统瓷乐元素与现代电子编曲，通过AI辅助优化旋律走向，描绘出千年瓷都在光影下的独特韵味，让听众在音乐中触摸景德镇的烟火与匠心。</p>
+                
+                <div class="audio-player-container">
+                    <h4>在线试听</h4>
+                    <label class="audio-label"><span>完整版</span> - 包含人声演唱</label>
+                    <audio controls>
+                        <source src="瓷光里的景德镇.MP3" type="audio/mpeg">
+                        您的浏览器不支持音频播放，请升级浏览器。
+                    </audio>
+                    
+                    <label class="audio-label"><span>伴奏版</span> - 纯音乐版本</label>
+                    <audio controls>
+                        <source src="瓷光里的景德镇（伴奏）.MP3" type="audio/mpeg">
+                        您的浏览器不支持音频播放，请升级浏览器。
+                    </audio>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2025 拟像空间 Unrealspace Audio - 所有音乐作品版权归乐队所有</p>
+    </footer>
+</body>
+</html>
